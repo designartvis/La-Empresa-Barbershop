@@ -1,0 +1,359 @@
+/* Design System Variables */
+:root {
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  --deep-gold: #C9A84C;
+  --gold-glow: rgba(201, 168, 76, 0.2);
+  --black-text: #0A0A0A;
+  --gray-text: #4D4D4D;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--black-text);
+  background-color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Anton', 'Impact', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+}
+
+/* Layout Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 100px 0;
+}
+
+.text-center { text-align: center; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  transition: var(--transition);
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-gold {
+  background-color: var(--deep-gold);
+  color: var(--white);
+}
+
+.btn-gold:hover {
+  background-color: #B29543;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(201, 168, 76, 0.3);
+}
+
+.btn-transparent {
+  background-color: transparent;
+  color: var(--deep-gold);
+  border-color: var(--deep-gold);
+}
+
+.btn-transparent:hover {
+  background-color: var(--deep-gold);
+  color: var(--white);
+}
+
+/* Header/Nav */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid var(--light-gray);
+  padding: 1rem 0;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.5rem;
+  color: var(--black-text);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--black-text);
+  margin-left: 2rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--deep-gold);
+}
+
+/* Hero Section */
+#hero {
+  min-height: 90vh;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.03) 0%, rgba(201, 168, 76, 0.06) 100%);
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+#hero h1 {
+  font-size: 5rem;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+#hero p {
+  font-size: 1.5rem;
+  color: var(--gray-text);
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+}
+
+/* About Section */
+#about {
+  background-color: var(--white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  color: var(--black-text);
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  color: var(--gray-text);
+  margin-bottom: 2rem;
+}
+
+.accent-bar {
+  width: 60px;
+  height: 4px;
+  background: var(--deep-gold);
+  margin-bottom: 2rem;
+}
+
+/* Services Section */
+#services {
+  background-color: var(--light-gray);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.service-card {
+  background-color: var(--white);
+  padding: 3rem 2rem;
+  text-align: center;
+  border: 1px solid transparent;
+  transition: var(--transition);
+  position: relative;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--deep-gold);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+
+.service-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.price {
+  font-size: 1.5rem;
+  color: var(--deep-gold);
+  font-family: 'Anton', sans-serif;
+  margin-bottom: 1rem;
+}
+
+/* Gallery Section */
+#gallery {
+  background-color: var(--white);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  height: 350px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--light-gray);
+  transition: var(--transition);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.gallery-item:hover {
+  border-color: var(--deep-gold);
+  transform: scale(0.98);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.8);
+}
+
+/* Visit Us Section */
+#visit {
+  background-color: var(--white);
+}
+
+.visit-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.info-box {
+  margin-bottom: 2.5rem;
+}
+
+.info-box h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--deep-gold);
+}
+
+.info-box p {
+  font-size: 1.2rem;
+  color: var(--black-text);
+}
+
+.map-placeholder {
+  width: 100%;
+  height: 400px;
+  background: var(--light-gray);
+  border: 1px solid var(--deep-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--deep-gold);
+  font-family: 'Anton', sans-serif;
+  font-size: 1.5rem;
+}
+
+/* Footer */
+footer {
+  padding: 4rem 0;
+  background: var(--black-text);
+  color: var(--white);
+  text-align: center;
+}
+
+footer .logo {
+  color: var(--white);
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.socials {
+  margin: 2rem 0;
+}
+
+.socials a {
+  color: var(--white);
+  font-size: 1.5rem;
+  margin: 0 1rem;
+  transition: var(--transition);
+}
+
+.socials a:hover {
+  color: var(--deep-gold);
+}
+
+/* Mobile Responsive */
+@media (max-width: 968px) {
+  #hero h1 { font-size: 3.5rem; }
+  .about-grid, .visit-container { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+
+@media (max-width: 480px) {
+  #hero h1 { font-size: 2.8rem; }
+  .hero-btns { flex-direction: column; }
+  section { padding: 60px 0; }
+}
